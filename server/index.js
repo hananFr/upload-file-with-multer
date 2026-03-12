@@ -4,9 +4,13 @@ import { csvUpload, uploadImage } from './middlewares/multer.js';
 import HttpError from './utils/HttpError.js';
 import errorHanding from './middlewares/errorHanding.js';
 import csv from 'async-csv';
+import cors from 'cors';
 
 const app = express();
 
+
+app.use(cors())
+app.use(express.json())
 app.use(express.urlencoded({extended: true}));
 app.use('/images', express.static('images'))
 
